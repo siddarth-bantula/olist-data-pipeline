@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "One row per person (customer_unique_id), with the latest known location."
+    columns:
+      - name: customer_unique_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_count
+        data_tests:
+          - not_null
+
+  - name: dim_sellers
+    description: "One row per seller, with map coordinates where the zip prefix is known."
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: "One row per product, with the English category name ('unknown' when missing)."
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name
+        data_tests:
+          - not_null
+
+  - name: dim_zip_codes
+    description: "One row per zip code prefix, with averaged coordinates."
+    columns:
+      - name: zip_code_prefix
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "One row per calendar day, from the first order to the last estimated delivery."
+    columns:
+      - name: date_day
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: "One row per order, with item, payment, delivery and review measures."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
+      - name: purchase_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['approved', 'canceled', 'created', 'delivered', 'invoiced', 'processing', 'shipped', 'unavailable']
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: fct_order_items
+    description: "One row per item within an order."
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+      - name: purchase_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+
+  - name: mart_daily_revenue
+    description: "One row per purchase day."
+    columns:
+      - name: purchase_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_seller_performance
+    description: "One row per seller with sales."
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+
+  - name: mart_delivery_performance
+    description: "One row per customer state and purchase month (delivered orders only)."
+    columns:
+      - name: customer_state
+        data_tests:
+          - not_null
+      - name: year_month
+        data_tests:
+          - not_null
