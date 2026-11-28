@@ -1,0 +1,18 @@
+{
+  "_comment": "Trust policy for the IAM role. Step 1 (placeholder): Principal AWS = arn:aws:iam::<your-12-digit-account-id>:root and no Condition. Step 2 (final, shown below): after running DESCRIBE INTEGRATION olist_s3_int in Snowflake, paste STORAGE_AWS_IAM_USER_ARN and STORAGE_AWS_EXTERNAL_ID. Remove this _comment line before saving in AWS.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "<STORAGE_AWS_IAM_USER_ARN from DESCRIBE INTEGRATION>"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "<STORAGE_AWS_EXTERNAL_ID from DESCRIBE INTEGRATION>"
+        }
+      }
+    }
+  ]
+}
