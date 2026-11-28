@@ -1,0 +1,15 @@
+# Template for airflow/dbt_profiles/profiles.yml (the real file is git-ignored).
+# This profile is used INSIDE the Airflow containers, so the key path is the container path.
+olist:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <ORGNAME-ACCOUNTNAME>
+      user: olist_dbt_svc
+      private_key_path: /opt/secrets/olist_dbt_key.p8
+      role: dbt_role
+      warehouse: olist_wh
+      database: olist
+      schema: staging
+      threads: 4

@@ -25,3 +25,8 @@ logs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# --- Airflow: local secrets and runtime files ---
+airflow/.env
+airflow/logs/
+airflow/config/airflow.cfg
