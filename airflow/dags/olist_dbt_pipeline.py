@@ -1,4 +1,4 @@
-"""Olist pipeline: check the Snowflake connection, then build all dbt models and tests."""
+"""Olist pipeline: check the Snowflake connection, load raw data from S3, then build all dbt models and tests."""
 from datetime import datetime
 
 from airflow.sdk import DAG
@@ -20,9 +20,14 @@ with DAG(
         bash_command=f"{DBT} debug",
     )
 
+    load_raw_from_s3 = BashOperator(
+        task_id="load_raw_from_s3",
+        bash_command=f"{DBT} run-operation load_raw_from_s3",
+    )
+
     dbt_build = BashOperator(
         task_id="dbt_build",
         bash_command=f"{DBT} build",
     )
 
-    dbt_debug >> dbt_build
+    dbt_debug >> load_raw_from_s3 >> dbt_build
