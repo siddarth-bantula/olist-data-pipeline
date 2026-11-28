@@ -1,0 +1,17 @@
+# Template for ~/.dbt/profiles.yml (on Windows: C:\Users\<you>\.dbt\profiles.yml)
+# This file lives OUTSIDE the project folder on purpose, so it is never committed to GitHub.
+# It contains only the PATH to the private key, never the key itself.
+# Save it as profiles.yml (without the .template ending) after filling in the placeholders.
+olist:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <ORGNAME-ACCOUNTNAME>                  # from: SELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME();
+      user: olist_dbt_svc
+      private_key_path: C:/Users/<you>/.snowflake/olist_dbt_key.p8   # forward slashes avoid YAML escaping problems
+      role: dbt_role
+      warehouse: olist_wh
+      database: olist
+      schema: staging
+      threads: 4

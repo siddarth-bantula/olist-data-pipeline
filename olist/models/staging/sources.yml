@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Bronze layer. Olist CSV files loaded as-is from S3 (all columns are text)."
+    database: olist
+    schema: raw
+    tables:
+      - name: customers
+        description: "One row per customer id (the id is unique per order)."
+      - name: geolocation
+        description: "Zip code prefixes with coordinates. Many rows per zip prefix."
+      - name: orders
+        description: "One row per order, with status and lifecycle timestamps."
+      - name: order_items
+        description: "One row per item within an order."
+      - name: order_payments
+        description: "One row per payment (an order can have several)."
+      - name: order_reviews
+        description: "Customer reviews. review_id is not unique in the raw data."
+      - name: products
+        description: "Product catalog. Column names include source typos (lenght)."
+      - name: sellers
+        description: "One row per seller."
+      - name: category_translation
+        description: "Portuguese to English product category names."
