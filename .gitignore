@@ -1,0 +1,27 @@
+# --- Data: dataset license CC BY-NC-SA, and file size ---
+data/
+*.csv
+!olist/seeds/*.csv
+
+# --- Secrets ---
+*.p8
+*.pem
+.env
+.env.*
+profiles.yml
+
+# --- Python ---
+venv/
+__pycache__/
+*.pyc
+
+# --- dbt build output ---
+olist/target/
+olist/dbt_packages/
+olist/logs/
+logs/
+
+# --- Editor and OS ---
+.vscode/
+.DS_Store
+Thumbs.db
