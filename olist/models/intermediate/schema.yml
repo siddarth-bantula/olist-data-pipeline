@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_review_texts
+    description: "One row per review with a written message: cleaned text (title + message) and its MD5 fingerprint text_key."
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+      - name: text_key
+        data_tests:
+          - not_null
