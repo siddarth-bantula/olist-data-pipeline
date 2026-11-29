@@ -186,3 +186,54 @@ models:
           - accepted_values:
               arguments:
                 values: ['positive', 'neutral', 'negative']
+
+  - name: mart_review_insights
+    description: "One row per product category and purchase month: review counts by AI sentiment, average stars and hidden complaints (4 or 5 stars with negative or mixed text). An order with items from several categories counts toward each."
+    columns:
+      - name: category_month_key
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: category_name
+      - name: year_month
+        data_tests:
+          - not_null
+      - name: orders_with_review_text
+        data_tests:
+          - not_null
+
+  - name: mart_topic_insights
+    description: "One row per product category, topic and topic sentiment, with the number of orders mentioning it and its share of the category's AI-enriched reviews. An order with items from several categories counts toward each."
+    columns:
+      - name: category_topic_key
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: category_name
+      - name: topic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivery_speed', 'delivery_problem', 'product_quality', 'product_description', 'order_accuracy', 'packaging', 'seller_service', 'price_value', 'refund_or_return', 'other']
+      - name: topic_sentiment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative']
+      - name: mentions
+        data_tests:
+          - not_null
