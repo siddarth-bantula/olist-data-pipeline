@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: ai
+    description: "Tables written by the Python AI enrichment scripts (dbt does not build them)."
+    database: olist
+    schema: ai
+    tables:
+      - name: review_enrichment
+        description: "One row per distinct review text: AI sentiment, topics (a list of topic + sentiment) and an English translation. Join key: text_key."
+        columns:
+          - name: text_key
+            data_tests:
+              - unique
+              - not_null

@@ -136,3 +136,53 @@ models:
       - name: year_month
         data_tests:
           - not_null
+
+  - name: fct_review_enrichment
+    description: "One row per order whose latest review has written text, with the AI sentiment and English translation."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: sentiment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative', 'mixed']
+      - name: english_text
+        data_tests:
+          - not_null
+
+  - name: fct_review_topics
+    description: "One row per order per topic mentioned in its latest review (the AI topics list, unfolded)."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_review_enrichment')
+                field: order_id
+      - name: topic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivery_speed', 'delivery_problem', 'product_quality', 'product_description', 'order_accuracy', 'packaging', 'seller_service', 'price_value', 'refund_or_return', 'other']
+      - name: topic_sentiment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative']
